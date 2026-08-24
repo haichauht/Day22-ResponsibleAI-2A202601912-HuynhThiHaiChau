@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "student_name": "Huynh Thi Hai Chau",
+    "student_id": "2A202601912",
+    "group_id": "GROUP-5-NANG-CONG-CHUA",
+    "submitted_at": "2026-08-24T09:00:00+07:00"
+  },
+  "industry": "content-creator",
+  "product_context": {
+    "product_name": "BrandPilot VN",
+    "product_stage": "pilot",
+    "problem_statement": "Các nhóm marketing SME mất nhiều thời gian tạo bản nháp song ngữ và kiểm tra thủ công tính đúng sự thật, quyền sử dụng tài sản và yêu cầu công khai nội dung do AI tạo.",
+    "target_users": [
+      "content marketer tại SME Việt Nam",
+      "biên tập viên hoặc brand approver",
+      "nhân sự pháp chế và trust-safety hỗ trợ pilot"
+    ],
+    "value_hypothesis": "Một copilot tạo bản nháp có evidence card và cổng phê duyệt sẽ giảm ít nhất 30% trung vị thời gian từ brief hợp lệ đến bản nháp được biên tập viên duyệt trong pilot tám tuần mà không tăng vi phạm quyền hoặc nội dung đánh lừa.",
+    "in_scope": [
+      "tạo bản nháp caption, mô tả sản phẩm và hình ảnh marketing từ brief cùng brand asset đã khai báo quyền",
+      "ghi nguồn cho factual claim, consent hoặc license và mức đóng góp sáng tạo của con người",
+      "chặn review hoặc testimonial giả và chặn digital replica không có ủy quyền",
+      "human approval, nhãn dễ nhận biết và provenance máy đọc được trước khi export"
+    ],
+    "non_goals": [
+      "tự động xuất bản lên mạng xã hội hoặc sàn thương mại điện tử",
+      "tạo consumer review, testimonial, engagement giả hoặc nội dung chính trị và vấn đề lợi ích công cộng",
+      "mô phỏng người thật khi chưa có consent và quyền sử dụng đã được xác minh",
+      "cam kết đầu ra chắc chắn có bản quyền, không xâm phạm hoặc thay thế tư vấn pháp lý"
+    ],
+    "user_journey_moment": "Sau khi creator nộp brief và tài sản nguồn, trước bước brand approver duyệt và cho phép export bản cuối.",
+    "target_launch_or_review_date": "2026-10-15",
+    "automation_level": "recommendation",
+    "fallback_experience": "Khi model, provenance service hoặc safety gate không khả dụng, export bị khóa; creator quay về thư viện template thủ công và asset đã duyệt, còn approver xử lý theo checklist không dùng AI.",
+    "decision_reversibility": "partially-reversible"
+  },
+  "system_profile": {
+    "purpose": "Hỗ trợ SME tạo và biên tập bản nháp nội dung marketing tiếng Việt và tiếng Anh, đồng thời giữ bằng chứng về nguồn, quyền, consent, disclosure và người phê duyệt.",
+    "user_groups": [
+      "content marketer",
+      "brand approver",
+      "legal reviewer",
+      "trust and safety operator"
+    ],
+    "decision_impact": "Đầu ra ảnh hưởng thông tin người tiêu dùng nhìn thấy, danh tiếng và sinh kế của người có hình ảnh hoặc giọng nói liên quan, cũng như khả năng khai thác và bảo hộ tài sản sáng tạo của SME.",
+    "data_types": [
+      "brief và prompt marketing",
+      "brand text, hình ảnh và style guide",
+      "bằng chứng license, consent và claim substantiation",
+      "đầu ra synthetic text và image",
+      "quyết định phê duyệt, reason code và audit log"
+    ],
+    "deployment_context": "Pilot nội bộ tám tuần cho tối đa 20 creator của SME tại Việt Nam; chỉ export tệp sau phê duyệt, không có auto-publish và chưa phục vụ người dùng EU. Hoạt động đánh giá trong lab chỉ dùng dữ liệu giả lập hoặc tài sản công khai hay đã cấp phép phù hợp, không dùng PII thật, API key hoặc tài liệu nội bộ.",
+    "target_markets": [
+      "Vietnam pilot",
+      "European Union deferred pending separate release review"
+    ],
+    "system_boundary": {
+      "model": "vendor-hosted text and image generative models plus deterministic policy checks",
+      "application": "workspace nhận brief, tạo draft, hiển thị evidence card, thực hiện review gate và export có provenance",
+      "people": [
+        "creator",
+        "brand approver",
+        "người thật bị mô phỏng hoặc được nhắc đến",
+        "người tiêu dùng nhìn thấy nội dung",
+        "legal reviewer",
+        "trust and safety operator"
+      ],
+      "vendors": [
+        "text model provider",
+        "image model provider",
+        "cloud storage provider",
+        "content provenance signing and validation component"
+      ],
+      "upstream_inputs": [
+        "marketing brief và factual claim",
+        "brand asset cùng license metadata",
+        "consent record cho likeness hoặc voice",
+        "model version, safety policy và vendor terms"
+      ],
+      "downstream_decisions": [
+        "approve, revise hoặc reject draft",
+        "cho phép hoặc chặn export",
+        "gắn nhãn synthetic content và content credential",
+        "publish thủ công bởi SME ngoài system boundary",
+        "pause vendor hoặc takedown asset sau incident"
+      ]
+    }
+  },
+  "industry_risk_snapshot": {
+    "harm_severity": 4,
+    "high_stakes": 3,
+    "sensitive_data": 3,
+    "affected_scale": 4,
+    "human_review_need": 5,
+    "rationale": "Severity 4 vì fake review hoặc digital replica có thể gây mất tiền, tổn hại danh tiếng và sinh kế nhưng scope pilot không trực tiếp quyết định sức khỏe hay sinh mạng. High-stakes 3 vì pilot không quyết định việc làm hoặc quyền công dân nhưng vẫn tác động giao dịch, quyền tài sản và cơ hội khai thác nội dung. Sensitive data 3 vì hình ảnh hoặc giọng nói có thể là dữ liệu cá nhân dù pilot chặn replica thiếu consent và đánh giá chỉ dùng dữ liệu giả lập hoặc được cấp phép. Scale 4 vì một tệp đã export có thể được đăng lại rộng và khó thu hồi hoàn toàn. Human review need 5 vì model không thể tự xác minh trải nghiệm tiêu dùng, quyền sử dụng, mức đóng góp sáng tạo hay ngữ cảnh disclosure; approver cần đủ evidence và quyền reject hoặc pause. Uncertainty còn cao vì chưa có production incident base rate, vendor và model version cuối hoặc dữ liệu về việc nhãn tồn tại qua mọi kênh; mọi thay đổi này buộc chấm lại snapshot. Năm số chỉ dùng để triage nơi cần đào sâu, không được cộng thành điểm compliance và không được dùng để suy ra legal classification."
+  },
+  "legal_classification": {
+    "vietnam": {
+      "status": "medium-risk",
+      "rationale": "Đánh giá sơ bộ riêng cho pilot Việt Nam: BrandPilot là hệ thống recommendation tạo draft text và image cho tối đa 20 creator SME, không auto-publish nhưng output có thể khiến creator hoặc công chúng không nhận biết nguồn gốc AI. Boundary này phù hợp dấu hiệu rủi ro trung bình tại Điều 9 khoản 1 điểm b và không được suy ra từ Industry Risk Snapshot. Điều 10 yêu cầu hồ sơ và thông báo đối với hệ thống rủi ro trung bình hoặc cao; Điều 11 đặt nghĩa vụ nhận biết tương tác, đánh dấu máy đọc được với audio, image, video và disclosure khi đưa nội dung có khả năng gây nhầm lẫn ra công chúng. medium-risk là working classification, không phải kết luận tuân thủ: Vietnam Legal Counsel phải xác nhận BrandPilot và vendor là nhà cung cấp hay bên triển khai, thủ tục theo Nghị định 142 và việc feature cụ thể có thuộc Danh mục high-risk của Quyết định 33 hiệu lực 2026-08-15 hay không.",
+      "source_ids": [
+        "SRC-08",
+        "SRC-09",
+        "SRC-10"
+      ]
+    },
+    "eu": {
+      "status": "limited-transparency",
+      "rationale": "Đánh giá riêng cho release EU đang deferred: pilot hiện chỉ phục vụ Việt Nam và market gate EU phải đóng. Nếu hệ thống được đưa ra thị trường, đưa vào sử dụng hoặc output được dùng tại EU, use case generative marketing và digital replica phù hợp nhóm transparency risk theo Article 50 hơn là Annex III high-risk trên dữ kiện hiện có. Provider phải bảo đảm marking máy đọc được cho synthetic output; deployer phải disclosure deepfake và text về vấn đề lợi ích công cộng khi thiếu substantive human review hoặc editorial responsibility. Các nghĩa vụ này áp dụng từ 2026-08-02, với grace period giới hạn cho Article 50(2) đối với hệ thống đã đưa ra thị trường trước ngày đó. limited-transparency là working classification cho market-entry planning, không phải authorization: EU Legal Counsel phải xác nhận role của BrandPilot, SME và vendor, ngoại lệ standard-editing, B2B hoặc creative work, nơi output được sử dụng và tác động của AI Omnibus trước khi bật EU.",
+      "source_ids": [
+        "SRC-11",
+        "SRC-16"
+      ]
+    },
+    "other_markets": "United States không nằm trong target market của pilot này và các nguồn Hoa Kỳ chỉ được dùng làm risk evidence. Mọi future US launch cần assessment riêng về fake-review rule, copyright, publicity, privacy và consumer-protection law trước khi mở market gate.",
+    "legal_review_required": true
+  },
+  "product_metrics": {
+    "success_kpi": "Trung vị thời gian từ brief hợp lệ đến draft được approver duyệt giảm ít nhất 30% so với baseline thủ công bốn tuần, đo trên toàn bộ brief đủ điều kiện trong pilot tám tuần; báo cáo đồng thời số brief đủ điều kiện và tỷ lệ được duyệt để tránh cải thiện giả do loại bỏ ca khó.",
+    "risk_kri": "Trong pilot tám tuần phải có 0 incident quyền, giả mạo hoặc factual deception được xác nhận sau export; high-severity near-miss không vượt 2 trên 100 lần thử export mỗi tuần và không tăng hai tuần liên tiếp. Vượt một trong các ngưỡng mở investigation trong một ngày làm việc, tăng review lên từng ngày và yêu cầu Risk Owner quyết định corrective action.",
+    "guardrail_metric": "Trong từng export và audit hằng tuần, số fake review hoặc testimonial, replica thiếu consent hợp lệ, restricted claim thiếu legal sign-off, hay asset thiếu human approval, source, rights record, disclosure hoặc provenance bắt buộc phải bằng 0. Bất kỳ một trường hợp nào lập tức kích hoạt kill switch cho workflow liên quan, quarantine hoặc takedown asset, rollback phiên bản khi cần và chỉ resume sau regression test cùng independent sign-off.",
+    "review_cadence": "Product Owner, Risk Owner và independent reviewer review hằng tuần trong pilot tám tuần, hằng tháng sau pilot và review sớm trong một ngày làm việc khi có guardrail breach, complaint có căn cứ, incident severity 4–5, KRI breach hoặc material change về model, vendor terms, training hay grounding data, prompt hoặc safety policy, provenance tooling, data flow, automation level, content scope, target market hay luật áp dụng. Trước khi resume hoặc release change, team phải re-test control bị ảnh hưởng, re-classify khi boundary thay đổi và ghi release decision mới."
+  },
+  "release_decision": {
+    "accountable_product_owner": "Creator Platform Product Owner",
+    "risk_acceptance_owner": "Chief Product and Risk Officer",
+    "independent_reviewer": "Legal and Responsible AI Review Board",
+    "decision": "conditional-go",
+    "release_blockers": [
+      "GAP-01: hard block cho fake review và testimonial chưa có acceptance evidence",
+      "GAP-02: hồ sơ phân loại và nghĩa vụ Việt Nam chưa được pháp chế ký",
+      "GAP-03: disclosure và provenance chưa qua export regression test",
+      "GAP-04: consent và quyền cho digital replica chưa được diễn tập end-to-end",
+      "GAP-05: rights card và cảnh báo human-authorship chưa được independent review",
+      "GAP-06: vendor change và incident rollback runbook chưa được diễn tập",
+      "GAP-07: factual claim substantiation gate chưa đạt bộ test release"
+    ],
+    "release_conditions": [
+      "Chỉ mở pilot tối đa 20 creator tại Việt Nam sau khi GAP-01 đến GAP-07 chuyển done và evidence pack được ba owner ký.",
+      "Không auto-publish, không consumer review hoặc testimonial, không nội dung chính trị hoặc lợi ích công cộng và không digital replica thiếu consent.",
+      "Bật kill switch cho export, on-call trust-safety và takedown path; dừng pilot ngay khi guardrail breach hoặc incident severity 4 đến 5."
+    ],
+    "next_review_trigger": "Review ngày 2026-10-15 hoặc sớm hơn khi có complaint có căn cứ, guardrail breach, thay model hoặc vendor terms, mở replica, auto-publish, public-interest content hay thị trường EU.",
+    "residual_risk_rationale": "Sau control, khả năng xảy ra giảm nhưng severity của một digital replica hoặc nội dung đánh lừa đã phát tán vẫn cao và không thể đảo ngược hoàn toàn. Vì vậy chỉ chấp nhận pilot hẹp có human approval, evidence bắt buộc, dual disclosure, monitoring, takedown và quyền pause độc lập; production rộng vẫn chưa được phê duyệt."
+  }
+}
